@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Fredoka+One&family=Courgette&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="loader" class="loader-container">
+        <div class="loader-card">
+            <div class="loader-icons">
+                <span>🎂</span>
+                <span>✨</span>
+                <span>🎁</span>
+                <span>❤️</span>
+                <span>🎈</span>
+            </div>
+            <p>Loading something special...</p>
+        </div>
+    </div>
+
+    <div class="container hidden" id="mainContainer">
+        <div id="countdown" class="countdown-container">
+            <h1 class="title">Your Special Day is Almost Here <span style="color: #ff4757;">❤️</span></h1>
+
+            <div class="timer-box">
+                <div class="time-card">
+                    <span id="days">0</span>
+                    <small>Days</small>
+                    <span class="icon">❤️</span>
+                </div>
+                <div class="time-card">
+                    <span id="hours">0</span>
+                    <small>Hours</small>
+                    <span class="icon">🎁</span>
+                </div>
+                <div class="time-card">
+                    <span id="minutes">0</span>
+                    <small>Minutes</small>
+                    <span class="icon">🎂</span>
+                </div>
+                <div class="time-card">
+                    <span id="seconds">0</span>
+                    <small>Seconds</small>
+                    <span class="icon">⭐</span>
+                </div>
+            </div>
+
+            <div class="sub-message">
+                <p id="subMessage">Just a little more... A small gift for my favorite person <span
+                        style="color: #ff4757;">❤️</span></p>
+                <div class="loading-dots" id="loadingDots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div id="unlockContent" class="hidden">
+                <h2 class="its-time">It's time!</h2>
+                <button id="forYouBtn" class="for-you-btn">
+                    🎉 For you <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <div class="card-container">
+                <h1 class="card-title">Happy Birthdayyyyyyy</h1>
+                <div class="card-icons">
+                    <span>🎂</span>
+                    <span>✨</span>
+                    <span>❤️</span>
+                </div>
+                <h2 class="card-subtitle">To My Kharoos</h2>
+
+                <div class="card-content">
+                    <p class="wishes">May every wish you make today come true. You deserve the world, and I'll always be
+                        here to remind you of that.</p>
+                    <p class="signature">Let's always stay like this... together, forever 🫶</p>
+                    <button id="openLetterBtn" class="open-letter-btn">Open My Letter 💌</button>
+                </div>
+
+            </div>
+
+            <div id="envelopeSection" class="hidden">
+                <h2 class="letter-title">A Message For You...</h2>
+                <div class="envelope-wrapper">
+                    <div class="envelope" id="envelope">
+                        <div class="flap"></div>
+                        <div class="body"></div>
+                        <div class="letter">
+                            <div class="text">
+                                <p><strong>My Dearest,</strong></p>
+                                <p>Ham 31 july mily abhi sirf 7 maah hoy but ya 7 maah mary liy bht khubsurat that thy
+                                    hain is arsy main kch din bht achyy gay kch bht down kch lraia kch narazgia kch miss
+                                    understanding hoin lakin Inshallah ham in sb ko resolve kr k sth hain rhain gay
+                                    installah inshallah Allah hamara sth naseeb m likhy or ham dono asy ii webdev krty
+                                    wy apna wakt guzarain ❤️</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="openEnvelopeBtn" class="open-envelope-btn">Open It 💌</button>
+                <button id="nextBtn" class="next-btn hidden">Next ➡️</button>
+            </div>
+
+
+        </div>
+        <canvas id="confetti"></canvas>
+
+        <!-- Netlify Form for Proposal Response -->
+        <form name="proposal_response" method="POST" netlify hidden>
+            <input type="hidden" name="form-name" value="proposal_response">
+            <input type="text" name="answer">
+        </form>
+
+
+        <div id="devScene" class="hidden">
+            <div class="dev-container">
+                <div class="dev-person male">
+                    <div class="speech-bubble" id="maleSpeech">Hamasha Khush Raho</div>
+                    <div class="avatar">👨‍💻</div>
+                </div>
+                <div class="dev-person female">
+                    <div class="speech-bubble" id="femaleSpeech">Thanksss</div>
+                    <div class="avatar">👩‍💻</div>
+                </div>
+                <div id="cakeContainer" class="cake-container hidden">
+                    <span class="cake-emoji">🍰</span>
+                </div>
+            </div>
+
+            <div id="proposalContainer" class="proposal-container hidden">
+                <button id="yesBtn" class="proposal-btn yes-btn">Yes ❤️</button>
+                <button id="noBtn" class="proposal-btn no-btn">No 💔</button>
+            </div>
+
+            <div id="balloonsContainer"></div>
+
+            <div class="closing-note hidden" id="closingNote">
+                <p>With best wishes,</p>
+                <h2 class="signature-large">Bisma Janiiiiii❤️</h2>
+                <div style="margin-top: 20px;">
+                    <button id="oneMoreThingBtn" class="one-more-btn hidden">One more thing... ❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Reasons Scene -->
+        <div id="loveReasonsScene" class="love-reasons-scene hidden">
+            <h1 class="love-title">Reasons I Love You</h1>
+            <div id="heartButton" class="heart-button">❤️</div>
+            <div id="loveReasonText" class="love-reason-text">Click the heart...</div>
+            <p class="click-hint">(Click again to see more)</p>
+
+            <!-- Final Dedication (Hidden initially) -->
+            <div id="finalMessage" class="final-message hidden">
+                <p class="final-intro">At the end I just want to say....</p>
+                <h1 class="final-text">I love you everything about you<br>You are my everything<br>Happy
+                    Birthday my queen 👑</h1>
+                <button id="travelBtn" class="for-you-btn" style="margin-top: 20px;">Our Future Journey
+                    <span>❤️</span></button>
+            </div>
+        </div>
+
+        <!-- Dream Destinations Scene -->
+        <div id="destinationsScene" class="destinations-scene hidden">
+            <h1 class="scene-title">My Dream Destinations 🌍</h1>
+
+            <div class="roadmap-container">
+                <svg class="roadmap-line" viewBox="0 0 800 200" preserveAspectRatio="none">
+                    <!-- Wavy path: High -> Low -> High -->
+                    <path id="roadPath" d="M100,60 C250,20 250,180 400,160 S650,20 750,60" fill="none" stroke="#a29bfe"
+                        stroke-width="4" stroke-dasharray="10,10" />
+                </svg>
+
+                <!-- Turkey: High -->
+                <div class="milestone" style="left: 15%; top: 30%;">
+                    <div class="pin">📍</div>
+                    <div class="pin-text">
+                        <strong>Turkey 🇹🇷</strong>
+                        <small>Let's explore together</small>
+                    </div>
+                </div>
+
+                <!-- Umrah: Low -->
+                <div class="milestone" style="left: 50%; top: 80%;">
+                    <div class="pin">📍</div>
+                    <div class="pin-text">
+                        <strong>Umrah 🕋</strong>
+                        <small>For Umrah together</small>
+                    </div>
+                </div>
+
+                <!-- Maldives: High -->
+                <div class="milestone" style="left: 85%; top: 30%;">
+                    <div class="pin">📍</div>
+                    <div class="pin-text" style="min-width: 180px;">
+                        <strong>Maldives 🏝️</strong>
+                        <small>Peace at private island... just us no one the world distub us ❤️</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+
+        <!-- Celebration Scenes (Independent of Main Container) -->
+        <!-- Countdown Section -->
+        <div id="countdownScene" class="countdown-scene hidden">
+            <div class="countdown-number">3</div>
+        </div>
+
+        <!-- Fireworks and Party Poppers Section -->
+        <div id="fireworksScene" class="fireworks-scene hidden">
+            <canvas id="fireworksCanvas"></canvas>
+            <div class="fireworks-text">Happy Birthday</div>
+            <div class="party-poppers">
+                <div class="popper popper-left">🎉</div>
+                <div class="popper popper-right">🎊</div>
+            </div>
+        </div>
+
+        <!-- For You Message Section -->
+        <div id="forYouScene" class="for-you-scene hidden">
+            <h1 class="for-you-text">For You</h1>
+            <div class="hearts-rain"></div>
+        </div>
+
+        <!-- Flower Garden Section -->
+        <div id="flowerGarden" class="flower-garden hidden">
+            <div class="flower-container">
+                <!-- Flower 1: HAPPY (5 Petals) -->
+                <div class="flower flower-5" style="--delay: 0s; --position: 15%;">
+                    <div class="petals">
+                        <div class="petal"><span>H</span></div>
+                        <div class="petal"><span>A</span></div>
+                        <div class="petal"><span>P</span></div>
+                        <div class="petal"><span>P</span></div>
+                        <div class="petal"><span>Y</span></div>
+                    </div>
+                    <div class="center"></div>
+                    <div class="stem"></div>
+                </div>
+
+                <!-- Flower 2: BIRTHDAY (8 Petals) -->
+                <div class="flower flower-8" style="--delay: 0.5s; --position: 50%;">
+                    <div class="petals">
+                        <div class="petal"><span>B</span></div>
+                        <div class="petal"><span>I</span></div>
+                        <div class="petal"><span>R</span></div>
+                        <div class="petal"><span>T</span></div>
+                        <div class="petal"><span>H</span></div>
+                        <div class="petal"><span>D</span></div>
+                        <div class="petal"><span>A</span></div>
+                        <div class="petal"><span>Y</span></div>
+                    </div>
+                    <div class="center"></div>
+                    <div class="stem"></div>
+                </div>
+
+                <!-- Flower 3: BISMA (5 Petals) -->
+                <div class="flower flower-5" style="--delay: 1s; --position: 85%;">
+                    <div class="petals">
+                        <div class="petal"><span>B</span></div>
+                        <div class="petal"><span>I</span></div>
+                        <div class="petal"><span>S</span></div>
+                        <div class="petal"><span>M</span></div>
+                        <div class="petal"><span>A</span></div>
+                    </div>
+                    <div class="center"></div>
+                    <div class="stem"></div>
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>
